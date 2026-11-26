@@ -2,143 +2,182 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TESLA ENG.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>테슬라이엔지 TESLA ENG.</title>
+  <meta name="description" content="설계부터 시운전까지, 공장의 제어를 맡습니다. 울산 공장 자동화 엔지니어링 — PLC·HMI/SCADA·제어 판넬·밸브." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="테슬라이엔지 TESLA ENG." />
+  <meta property="og:description" content="설계부터 시운전까지, 공장의 제어를 맡습니다." />
+  <meta property="og:image" content="https://www.teslaeng.co.kr/og/default.png" />
+  <meta property="og:url" content="https://dhkimy.github.io/landing_page/" />
+  <link rel="icon" href="https://www.teslaeng.co.kr/favicon-32.png" />
+  <link rel="apple-touch-icon" href="https://www.teslaeng.co.kr/apple-touch-icon.png" />
 
-  <!-- Pretendard CDN (JSDelivr) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <style>
-    /* 공통 리셋 */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --ink: #0F172A;
+      --muted: #5B6475;
+      --line: #D9DEE8;
+      --paper: #FFFFFF;
+      --page: #F4F6FA;
+      --blue: #0047AB;
+      --blue-dark: #003580;
+      --navy: #1E326E;
     }
 
-    /* Pretendard를 기본 폰트로 설정 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 
-                   'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
-      background-color: #f7f7f7;
-      color: #333;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+                   'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .card {
+      max-width: 440px;
       min-height: 100vh;
-      margin: 0;
-    }
-
-    header {
-      width: 100%;
-      padding: 1rem 0;
-      background-color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .logo {
-      height: 50px;
-      width: auto;
-    }
-
-    main {
-      flex: 1;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: calc(32px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      border-top: 4px solid var(--navy);
+    }
+
+    .logo { display: block; width: 132px; height: auto; }
+
+    .intro { margin-top: 40px; }
+    .kicker { font-size: 14px; font-weight: 600; color: var(--blue); }
+    h1 {
+      margin-top: 10px;
+      font-size: 26px;
+      line-height: 1.38;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin-top: 14px; font-size: 15px; color: var(--muted); }
+
+    .facts {
+      margin-top: 22px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .facts b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .facts small { flex-basis: 100%; font-size: 12px; color: #8A93A5; }
+
+    .cta { margin-top: 28px; display: grid; gap: 10px; }
+    .button {
+      display: flex;
       align-items: center;
-      max-width: 400px;
-      width: 100%;
-      margin: 2rem auto;
-      padding: 1rem;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
+    .button-primary { background: var(--blue); color: #fff; }
+    .button-primary:hover, .button-primary:active { background: var(--blue-dark); }
+    .button-line { border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
+    .button-line:hover, .button-line:active { border-color: var(--navy); }
+    .button-line span { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    .btn {
-      width: 100%;
-      max-width: 300px;
-      padding: 1rem;
-      margin: 1rem 0;
-      font-size: 1rem;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-      text-align: center;
+    .list { margin-top: 28px; list-style: none; border-top: 1px solid var(--line); }
+    .list li { border-bottom: 1px solid var(--line); }
+    .list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 2px;
+      color: var(--ink);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
+    .list a:active { background: var(--page); }
+    .list .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .list strong { font-size: 15.5px; font-weight: 600; }
+    .list .text span { font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .list .chev { color: #A3ACBD; font-size: 20px; line-height: 1; }
 
-    .btn-primary {
-      background-color: #007bff;
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background-color: #0056b3;
-    }
-
-    .btn-secondary {
-      background-color: #28a745;
-      color: #fff;
-    }
-    .btn-secondary:hover {
-      background-color: #218838;
-    }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
     footer {
-      width: 100%;
-      padding: 1rem 0;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #666;
+      margin-top: auto;
+      padding-top: 36px;
+      font-size: 12px;
+      color: #8A93A5;
+      line-height: 1.7;
+    }
+    footer b { color: var(--muted); font-weight: 600; }
+
+    @media (min-width: 600px) {
+      body { background: var(--page); padding: 48px 0; }
+      .card {
+        min-height: 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--navy);
+        border-radius: 8px;
+        padding: 40px 36px 32px;
+      }
+      footer { margin-top: 0; }
     }
   </style>
 </head>
 <body>
+  <main class="card">
+    <a href="https://www.teslaeng.co.kr/" aria-label="테슬라이엔지 홈페이지">
+      <img class="logo" src="images/logo.png" alt="TESLA ENG." width="1999" height="796" />
+    </a>
 
-  <!-- 상단 로고 영역 -->
-  <header>
-    <!-- 로고는 images/logo.png 예시 -->
-    <img src="images/logo.png" alt="회사 로고" class="logo" />
-  </header>
+    <section class="intro">
+      <p class="kicker">울산 · 공장 자동화 엔지니어링</p>
+      <h1>설계부터 시운전까지,<br />공장의 제어를 맡습니다.</h1>
+      <p class="lead">PLC·HMI/SCADA·제어 판넬부터 밸브까지. 기계를 잘 이해하는 전기제어 기술자가 제지·2차전지·소재 현장의 공정에 맞춰 제어를 설계합니다.</p>
+      <p class="facts">
+        <span><b>2018</b>년 설립</span>
+        <span>고객사 <b>47</b>곳</span>
+        <span>프로젝트 <b>1,287</b>건</span>
+        <small>고객사·프로젝트 수는 2025년 3월 기준</small>
+      </p>
+    </section>
 
-  <!-- 메인 콘텐츠 영역 -->
-  <main>
-    <!-- 첫 번째 버튼: 홈페이지 방문하기 -->
-    <button class="btn btn-primary" id="goHomepageBtn">
-      홈페이지 방문하기
-    </button>
+    <div class="cta">
+      <a class="button button-primary" href="https://www.teslaeng.co.kr/">홈페이지 방문하기</a>
+      <a class="button button-line" href="tel:01047391252">대표번호로 전화하기 <span>010-4739-1252</span></a>
+    </div>
 
-    <!-- 두 번째 버튼: 대표번호로 전화하기 -->
-    <button class="btn btn-secondary" id="callBtn">
-      대표번호로 전화하기
-    </button>
+    <ul class="list">
+      <li><a href="https://www.teslaeng.co.kr/quote/"><span class="text"><strong>견적 문의</strong><span>도면·사진을 첨부해 보낼 수 있습니다</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+      <li><a href="https://www.teslaeng.co.kr/contact/"><span class="text"><strong>오시는 길</strong><span>울산광역시 남구 테크노산업로44번길 9-17, 1층</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+      <li><a href="mailto:sangbong.lee@teslaeng.co.kr"><span class="text"><strong>메일</strong><span>sangbong.lee@teslaeng.co.kr</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+      <li><a href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3A%3B%ED%85%8C%EC%8A%AC%EB%9D%BC%EC%9D%B4%EC%97%94%EC%A7%80%3B%3B%3B%0D%0AFN%3A%ED%85%8C%EC%8A%AC%EB%9D%BC%EC%9D%B4%EC%97%94%EC%A7%80%20TESLA%20ENG.%0D%0AORG%3A%ED%85%8C%EC%8A%AC%EB%9D%BC%EC%9D%B4%EC%97%94%EC%A7%80%20%28TESLA%20ENG.%29%0D%0ATEL%3BTYPE%3DCELL%2CVOICE%3A010-4739-1252%0D%0ATEL%3BTYPE%3DWORK%2CVOICE%3A052-267-1252%0D%0ATEL%3BTYPE%3DWORK%2CFAX%3A052-267-1253%0D%0AEMAIL%3BTYPE%3DINTERNET%2CWORK%3Asangbong.lee%40teslaeng.co.kr%0D%0AURL%3Ahttps%3A%2F%2Fwww.teslaeng.co.kr%2F%0D%0AADR%3BTYPE%3DWORK%3A%3B%3B%ED%85%8C%ED%81%AC%EB%85%B8%EC%82%B0%EC%97%85%EB%A1%9C44%EB%B2%88%EA%B8%B8%209-17%5C%2C%201%EC%B8%B5%3B%EB%82%A8%EA%B5%AC%3B%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%3B%3B%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%0D%0AEND%3AVCARD%0D%0A" download="TESLA_ENG.vcf"><span class="text"><strong>연락처 저장</strong><span>휴대폰 주소록에 회사 연락처를 저장합니다</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+    </ul>
+
+    <footer>
+      <b>테슬라이엔지 TESLA ENG.</b><br />
+      T. 052-267-1252 · F. 052-267-1253<br />
+      © 2026 TESLA ENG. All rights reserved.
+    </footer>
   </main>
-
-  <!-- 하단 푸터 영역 -->
-  <footer>
-    © 2025 TESLA ENG. All rights reserved.
-  </footer>
-
-  <script>
-    // 홈페이지 방문 버튼
-    const goHomepageBtn = document.getElementById("goHomepageBtn");
-    // 대표번호 전화 버튼
-    const callBtn = document.getElementById("callBtn");
-
-    // "홈페이지 방문하기" 버튼 클릭 시 기존 창에서 이동
-    goHomepageBtn.addEventListener("click", function () {
-      // 실제 홈페이지 링크로 변경
-      window.location.href = "https://teslaeng.imweb.me/";
-    });
-
-    // "대표번호로 전화하기" 버튼 클릭 시 전화 걸기
-    callBtn.addEventListener("click", function () {
-      window.location.href = "tel:01047391252";
-    });
-  </script>
-
 </body>
 </html>
